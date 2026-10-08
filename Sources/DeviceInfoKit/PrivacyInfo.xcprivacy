@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Privacy manifest of the DeviceInfoKit SDK.
+  - The SDK itself sends nothing off the device, so it collects no data in Apple's sense; an app that
+    sends the values (e.g. in ad requests) declares that in its own manifest and App Store privacy labels.
+  - It calls none of Apple's "required reason" APIs (no disk space, boot time, file timestamps, user
+    defaults or active keyboards); Tools/check-required-reason-apis.sh guards this.
+  - It does no tracking and contacts no domains.
+  Keep this file accurate whenever the library's API use changes.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>

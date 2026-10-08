@@ -1,0 +1,57 @@
+# Builds and tests the library for iOS on a GitHub-hosted Mac, builds the sample app and checks that
+# the SDK's privacy manifest reaches it; also runs the Linux checks.
+name: iOS
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    container: swift:6.1-jammy
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No required-reason API use
+        run: Tools/check-required-reason-apis.sh
+
+      - name: Unit tests (platform-independent rules and collector)
+        run: swift test
+
+      - name: Typecheck the iOS-only sources against stubs
+        run: Tools/linux-typecheck/typecheck.sh
+
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No required-reason API use
+        run: Tools/check-required-reason-apis.sh
+
+      - name: Unit tests on macOS (platform-independent rules and collector)
+        run: swift test
+
+      - name: Unit tests on an iOS simulator (includes the iOS provider build)
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+[^(]*' | sed 's/ *$//')
+          xcodebuild test -scheme DeviceInfoKit -destination "platform=iOS Simulator,name=$DEVICE" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build the library for iOS devices (iOS 14 deployment target) and Mac Catalyst
+        run: |
+          xcodebuild build -scheme DeviceInfoKit -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
+          xcodebuild build -scheme DeviceInfoKit -destination 'generic/platform=macOS,variant=Mac Catalyst' \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build the sample app for iPhone and iPad simulators
+        run: |
+          brew install xcodegen
+          cd Sample && xcodegen generate
+          xcodebuild build -project DeviceInfoSample.xcodeproj -scheme DeviceInfoSample \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+      - name: The SDK's privacy manifest is inside the built app
+        run: |
+          find Sample/build/Build/Products -path '*DeviceInfoSample.app/*' -name PrivacyInfo.xcprivacy | tee /dev/stderr | grep -q .

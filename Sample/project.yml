@@ -1,0 +1,36 @@
+# XcodeGen spec for the sample app. DeviceInfoSample.xcodeproj is generated from it:
+#   cd Sample && xcodegen generate
+name: DeviceInfoSample
+options:
+  bundleIdPrefix: com.falconlabs.deviceinfo
+  deploymentTarget:
+    iOS: "14.0"
+  createIntermediateGroups: true
+  projectFormat: xcode15_0
+packages:
+  DeviceInfoKit:
+    path: ..
+targets:
+  DeviceInfoSample:
+    type: application
+    platform: iOS
+    sources:
+      - path: DeviceInfoSample
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: DeviceInfoKit
+        product: DeviceInfoKit
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_NAME: DeviceInfoSample
+        PRODUCT_BUNDLE_IDENTIFIER: com.falconlabs.deviceinfo.sample
+        INFOPLIST_FILE: DeviceInfoSample/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        # Set your Apple team ID here, or pick a team in Xcode (Signing & Capabilities).
+        DEVELOPMENT_TEAM: ""
