@@ -36,13 +36,13 @@ jobs:
       - name: Unit tests on an iOS simulator (includes the iOS provider build)
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+[^(]*' | sed 's/ *$//')
-          xcodebuild test -scheme DeviceInfoKit -destination "platform=iOS Simulator,name=$DEVICE" \
+          xcodebuild test -scheme device-info-ios -destination "platform=iOS Simulator,name=$DEVICE" \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Build the library for iOS devices (iOS 14 deployment target) and Mac Catalyst
+      - name: Build the library for iOS devices (iOS 15 deployment target) and Mac Catalyst
         run: |
-          xcodebuild build -scheme DeviceInfoKit -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
-          xcodebuild build -scheme DeviceInfoKit -destination 'generic/platform=macOS,variant=Mac Catalyst' \
+          xcodebuild build -scheme device-info-ios -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO
+          xcodebuild build -scheme device-info-ios -destination 'generic/platform=macOS,variant=Mac Catalyst' \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Build the sample app for iPhone and iPad simulators

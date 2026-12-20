@@ -60,8 +60,8 @@ rm -rf .build .swiftpm Sample/build ~/Library/Developer/Xcode/DerivedData/Device
 | Goal | Command |
 |---|---|
 | Build the library and run the platform-independent tests on the Mac (fast) | `swift test` |
-| Build the library **for iOS** and run all tests on an iOS simulator | `xcodebuild test -scheme DeviceInfoKit -destination 'platform=iOS Simulator,name=iPhone 16'` |
-| Only build the library for iOS devices | `xcodebuild build -scheme DeviceInfoKit -destination 'generic/platform=iOS'` |
+| Build the library **for iOS** and run all tests on an iOS simulator | `xcodebuild test -scheme device-info-ios -destination 'platform=iOS Simulator,name=iPhone 16'` |
+| Only build the library for iOS devices | `xcodebuild build -scheme device-info-ios -destination 'generic/platform=iOS'` |
 | List simulators you can use as `name=` | `xcrun simctl list devices available` |
 
 `swift test` on macOS compiles everything except the iOS provider (it needs
@@ -132,7 +132,7 @@ publicly for debugging; production apps should not.
 
 ## Use in your iOS app
 
-Runtime requirements: **iOS 14+** on iPhone or iPad (also runs as an iPad app
+Runtime requirements: **iOS 15+** on iPhone or iPad (also runs as an iPad app
 on Apple silicon Macs and under Mac Catalyst). Swift 5.9+ (Xcode 15+); host
 apps may use Swift 5 or Swift 6 language mode. No runtime permission,
 entitlement or `Info.plist` entry is needed. The library has no dependencies.

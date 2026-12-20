@@ -6,7 +6,7 @@ import Network
 import UIKit
 
 /**
- * iOS 14+ on iPhone and iPad (also Mac Catalyst and iPhone/iPad apps on Apple silicon Macs).
+ * iOS 15+ on iPhone and iPad (also Mac Catalyst and iPhone/iPad apps on Apple silicon Macs).
  * Create one instance per process (e.g. in the AppDelegate) and reuse it: it keeps one network
  * path monitor running, so the network fields are ready when a collection asks for them.
  *
