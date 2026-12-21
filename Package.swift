@@ -3,9 +3,9 @@ import PackageDescription
 
 let package = Package(
     name: "device-info-ios",
-    // iOS 14 matches the Falcon iOS SDK's minimum. macOS only so that `swift test` runs the
+    // iOS 15 matches the Falcon iOS SDK's minimum. macOS only so that `swift test` runs the
     // platform-independent rules on a Mac; the iOS provider is compiled for iOS (iPhone, iPad) and Mac Catalyst.
-    platforms: [.iOS(.v14), .macOS(.v12)],
+    platforms: [.iOS(.v15), .macOS(.v12)],
     products: [
         .library(name: "DeviceInfoKit", targets: ["DeviceInfoKit"])
     ],

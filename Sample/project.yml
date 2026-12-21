@@ -4,7 +4,7 @@ name: DeviceInfoSample
 options:
   bundleIdPrefix: com.falconlabs.deviceinfo
   deploymentTarget:
-    iOS: "14.0"
+    iOS: "15.0"
   createIntermediateGroups: true
   projectFormat: xcode15_0
 packages:
